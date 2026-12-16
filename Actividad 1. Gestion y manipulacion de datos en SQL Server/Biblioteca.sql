@@ -4,7 +4,7 @@
 -- Create Database Biblioteca;
 
 -- Nt: uso la BD Biblioteca
--- Use Biblioteca;
+Use Biblioteca;
 
 -- Nt: Creo las 3 tablas con sus campos, sus tipos de datos y propiedades
 CREATE TABLE Autores (
@@ -28,6 +28,7 @@ CREATE TABLE Prestamos (
     FOREIGN KEY (ID_Libro) REFERENCES Libros(ID_Libro)
 );
 -- (1)
+
 
 -- (2)
 -- Nt: Pruebo el insertar datos con solo 1 registro
@@ -66,4 +67,87 @@ INSERT INTO Prestamos(ID_Libro, Fecha_Prestamo, Fecha_Devolucion) VALUES
 
 -- (2)
 
+
 -- (3)
+-- nt: pruebo el comando general para ver como funciona 
+SELECT * FROM Libros;
+-- nt: revise y me fije que no puse año_publicacion como campo en la tabla libros
+-- nt: añado el campo año_publicacion
+ALTER TABLE Libros
+ADD Anio_Publicacion INT;
+
+-- nt: agrego el valor de año a cada registro de Libros
+UPDATE Libros
+SET Anio_Publicacion = 1967
+WHERE ID_Libro = 1;
+
+UPDATE Libros
+SET Anio_Publicacion = 1985
+WHERE ID_Libro = 2;
+
+UPDATE Libros
+SET Anio_Publicacion = 1963
+WHERE ID_Libro = 3;
+
+UPDATE Libros
+SET Anio_Publicacion = 1982
+WHERE ID_Libro = 4;
+
+UPDATE Libros
+SET Anio_Publicacion = 2011
+WHERE ID_Libro = 5;
+
+UPDATE Libros
+SET Anio_Publicacion = 1944
+WHERE ID_Libro = 6;
+
+UPDATE Libros
+SET Anio_Publicacion = 2013
+WHERE ID_Libro = 7;
+
+UPDATE Libros
+SET Anio_Publicacion = 1963
+WHERE ID_Libro = 8;
+
+
+-- nt: ordeno el listar para que muestre libros publicados > 2000 
+SELECT * FROM Libros WHERE Anio_Publicacion > 2000;
+
+-- nt: ordeno el listar pa que muestre prestamo == Null
+SELECT * FROM Prestamos  WHERE Fecha_Devolucion = null;
+
+-- nt: ordeno el listar pa que muestre libros con nombre de autor.
+SELECT Titulo, Nombre, Apellido FROM Libros, Autores WHERE Libros.ID_Autor = Autores.ID_Autor;
+
+-- (3)
+
+
+-- (4)
+-- nt: muestro/listo el registro que voy a modificar.
+SELECT * FROM Prestamos WHERE ID_Libro = 8;
+
+--nt: utilizo update para modificar la fecha devolución de null a ese valor.
+UPDATE Prestamos
+SET Fecha_Devolucion = '20270105'
+WHERE ID_Libro = 8; 
+
+-- nt: mueetro el registro que modifique.
+SELECT * FROM Prestamos WHERE ID_Libro = 8;
+-- (4)
+
+
+-- (5)
+-- nt: muestro el registro que voy a eliminar
+SELECT * FROM Autores WHERE ID_Autor = 5;
+
+-- nt: elimino el registro con ID 5
+DELETE FROM Autores WHERE ID_Autor = 5;
+
+-- nt: compruebo que si consulto el id 5 no me aparezca nada.
+SELECT * FROM Autores WHERE ID_Autor = 5;
+-- (5)
+
+
+-- (6)
+-- ya les puse comentarios a cada script
+-- (6)
