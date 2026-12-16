@@ -1,7 +1,7 @@
 -- (1)
 
 -- Nt: Cree la tabla Biblioteca
--- Create Database Biblioteca;
+Create Database Biblioteca;
 
 -- Nt: uso la BD Biblioteca
 Use Biblioteca;
@@ -32,8 +32,8 @@ CREATE TABLE Prestamos (
 
 -- (2)
 -- Nt: Pruebo el insertar datos con solo 1 registro
--- INSERT INTO Autores(Nombre, Apellido)
--- VALUES ('Gabriel','Garcia Marquez')
+INSERT INTO Autores(Nombre, Apellido)
+VALUES ('Gabriel','Garcia Marquez')
 
 -- Nt: Ingreso varios registros para cada tabla en una sola ejecucion
 INSERT INTO Autores(Nombre, Apellido) VALUES
@@ -114,7 +114,7 @@ WHERE ID_Libro = 8;
 SELECT * FROM Libros WHERE Anio_Publicacion > 2000;
 
 -- nt: ordeno el listar pa que muestre prestamo == Null
-SELECT * FROM Prestamos  WHERE Fecha_Devolucion = null;
+SELECT * FROM Prestamos  WHERE Fecha_Devolucion IS NULL;
 
 -- nt: ordeno el listar pa que muestre libros con nombre de autor.
 SELECT Titulo, Nombre, Apellido FROM Libros, Autores WHERE Libros.ID_Autor = Autores.ID_Autor;
@@ -124,15 +124,15 @@ SELECT Titulo, Nombre, Apellido FROM Libros, Autores WHERE Libros.ID_Autor = Aut
 
 -- (4)
 -- nt: muestro/listo el registro que voy a modificar.
-SELECT * FROM Prestamos WHERE ID_Libro = 8;
+SELECT * FROM Prestamos WHERE ID_Prestamo = 8;
 
 --nt: utilizo update para modificar la fecha devolución de null a ese valor.
 UPDATE Prestamos
 SET Fecha_Devolucion = '20270105'
-WHERE ID_Libro = 8; 
+WHERE ID_Prestamo = 8; 
 
 -- nt: mueetro el registro que modifique.
-SELECT * FROM Prestamos WHERE ID_Libro = 8;
+SELECT * FROM Prestamos WHERE ID_Prestamo = 8;
 -- (4)
 
 
